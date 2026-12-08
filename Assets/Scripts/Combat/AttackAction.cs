@@ -6,7 +6,8 @@ using System;
 public class AttackAction : MonoBehaviour
 {
     [Header("Attack Settings")]
-    [SerializeField] private float attackSpeed = 0.5f;
+    public Weapon currentWeapon;
+
 
     [SerializeField] private Animator anim;
     private bool readyToAttack = true;
@@ -16,7 +17,7 @@ public class AttackAction : MonoBehaviour
         if (readyToAttack)
         {
             anim.SetTrigger("Attack");
-            Debug.Log("Attack");
+
             readyToAttack = false;
             AttackCooldown().Forget();
         }
@@ -24,7 +25,18 @@ public class AttackAction : MonoBehaviour
 
     private async UniTask AttackCooldown()
     {
-        await UniTask.Delay(TimeSpan.FromSeconds(attackSpeed));
+        await UniTask.Delay(TimeSpan.FromSeconds(currentWeapon.weapon.attackSpeed));
         readyToAttack = true;
+
+    }
+
+    public void CheckDamage()
+    {
+        currentWeapon.BeginAttack();
+    }
+
+    public void FinishAttack()
+    {
+        currentWeapon.FinishAttack();
     }
 }
