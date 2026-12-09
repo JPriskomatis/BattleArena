@@ -11,6 +11,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float cameraRotateSpeed = 25f;
     [SerializeField] private bool shouldFaceMoveDirection = true;
 
+    [Header("Speed Blending")]
+    [SerializeField] private float acceleration = 8f;   // units/sec² when speeding up
+    [SerializeField] private float deceleration = 12f;  // units/sec² when slowing down
+    [SerializeField] private float animDampTime = 0.1f; // extra smoothing on the Animator side
+
     private float currentSpeed = 0f;
     private bool isRunning = false;
     private Animator anim;
@@ -18,6 +23,8 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private Vector3 moveInput;
     private Vector3 velocity;
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
     private void Start()
     {
@@ -53,14 +60,15 @@ public class PlayerMovement : MonoBehaviour
         forward.Normalize();
         right.Normalize();
 
+        float targetSpeed = 0f;
+
         if (moveInput.sqrMagnitude > 0.01f)
         {
-            currentSpeed = isRunning ? runSpeed : walkSpeed;
+            targetSpeed = isRunning ? runSpeed : walkSpeed;
         }
-        else
-        {
-            currentSpeed = 0f;
-        }
+
+        float rate = targetSpeed > currentSpeed ? acceleration : deceleration;
+        currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, rate * Time.deltaTime);
 
         Vector3 moveDirection = forward * moveInput.y + right * moveInput.x;
         controller.Move(moveDirection * currentSpeed * Time.deltaTime);
@@ -74,6 +82,6 @@ public class PlayerMovement : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
 
-        anim.SetFloat("Speed", currentSpeed);
+        anim.SetFloat(SpeedHash, currentSpeed, animDampTime, Time.deltaTime);
     }
 }

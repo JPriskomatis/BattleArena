@@ -343,7 +343,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackAction
   currentWeapon: {fileID: 5180807253361529714}
-  attackCollider: {fileID: 2439900041177100008}
   anim: {fileID: 939726245}
 --- !u!4 &1402440274 stripped
 Transform:
@@ -1130,11 +1129,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1c0f069fdb52abd41b86273125476091, type: 3}
---- !u!135 &2439900041177100008 stripped
-SphereCollider:
-  m_CorrespondingSourceObject: {fileID: 7516032933331185944, guid: 1c0f069fdb52abd41b86273125476091, type: 3}
-  m_PrefabInstance: {fileID: 1856666187031159409}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4650674916439498686 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3275608083907938503, guid: 1c0f069fdb52abd41b86273125476091, type: 3}
