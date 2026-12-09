@@ -8,11 +8,11 @@ public class AttackAction : MonoBehaviour
     [Header("Attack Settings")]
     public Weapon currentWeapon;
 
-
+    [Header("Animation Settings")]
     [SerializeField] private Animator anim;
     private bool readyToAttack = true;
 
-    public void OnAttack(InputAction.CallbackContext context)
+    public void TryAttack()
     {
         if (readyToAttack)
         {

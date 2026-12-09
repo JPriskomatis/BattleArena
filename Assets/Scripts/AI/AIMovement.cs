@@ -6,9 +6,26 @@ public class AIMovement : MonoBehaviour
     [SerializeField] private Transform target;
     [SerializeField] private NavMeshAgent agent;
 
-    // Update is called once per frame
-    void Update()
+    private EnemyAttack enemyAttack;
+
+    private void Awake()
     {
-        agent.SetDestination(target.position);
+        enemyAttack = GetComponent<EnemyAttack>();
+    }
+
+
+    void FixedUpdate()
+    {
+        Vector3 offset = target.position - transform.position;
+
+        if (offset.sqrMagnitude <= agent.stoppingDistance)
+        {
+            agent.ResetPath();
+            enemyAttack.AttackPlayer();
+        }
+        else
+        {
+            agent.SetDestination(target.position);
+        }
     }
 }

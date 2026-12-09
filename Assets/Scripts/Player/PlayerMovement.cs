@@ -24,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 moveInput;
     private Vector3 velocity;
 
-    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private readonly int SpeedHash = Animator.StringToHash("Speed");
 
     private void Start()
     {

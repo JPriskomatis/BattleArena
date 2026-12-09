@@ -66,6 +66,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b12f4fc61918740a6bbc9fc232f05d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weapon: {fileID: 11400000, guid: 90f330de184d32d4892f934557be5326, type: 2}
+  attackCollider: {fileID: 0}
 --- !u!1 &8311674327806867140
 GameObject:
   m_ObjectHideFlags: 0
