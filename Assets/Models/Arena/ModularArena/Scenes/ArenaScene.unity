@@ -1897,7 +1897,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 0.1
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -2000,7 +2000,6 @@ MonoBehaviour:
   - rid: 7048994553226330179
   - rid: 7048994553226330554
   - rid: 7048994553743016023
-  - rid: 7048994553743016024
   - rid: 7048994553743016189
   - rid: 7048994553743016759
   - rid: 7048994555095941390
@@ -2050,14 +2049,6 @@ MonoBehaviour:
           m_Value1: 13523745815968527650
         Name: Target
         m_Value: {fileID: 939726243}
-    - rid: 7048994553743016024
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 6355866633149942997
-          m_Value1: 10627989988075066797
-        Name: Speed
-        m_Value: 3
     - rid: 7048994553743016189
       type: {class: 'BlackboardVariable`1[[DetectPlayer, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
