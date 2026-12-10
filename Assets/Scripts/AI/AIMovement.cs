@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -6,26 +7,20 @@ public class AIMovement : MonoBehaviour
     [SerializeField] private Transform target;
     [SerializeField] private NavMeshAgent agent;
 
-    private EnemyAttack enemyAttack;
 
-    private void Awake()
+    public void MoveToPlayer()
     {
-        enemyAttack = GetComponent<EnemyAttack>();
+        agent.SetDestination(target.position);
     }
 
-
-    void FixedUpdate()
+    public bool HasReachedPlayer()
     {
-        Vector3 offset = target.position - transform.position;
-
-        if (offset.sqrMagnitude <= agent.stoppingDistance)
-        {
-            agent.ResetPath();
-            enemyAttack.AttackPlayer();
-        }
-        else
-        {
-            agent.SetDestination(target.position);
-        }
+        return agent.hasPath && agent.remainingDistance <= agent.stoppingDistance && !agent.pathPending;
     }
+
+    public void StopMovement()
+    {
+        agent.ResetPath();
+    }
+
 }
