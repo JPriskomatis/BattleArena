@@ -1,0 +1,145 @@
+# Unity AI – Behavior Trees & Finite State Machines
+
+
+
+https://github.com/user-attachments/assets/9ffb9f85-5e3b-49cb-854a-14005e2de768
+
+
+A small AI-focused project developed in **Unity 6**, exploring intelligent enemy behavior through the combination of **Behavior Trees** and **Finite State Machines (FSM)** using Unity's built-in **Behavior Graph** system.
+
+The goal of this project is to showcase practical AI implementation in a gameplay environment, focusing on decision-making, perception, combat, and state-driven behavior.
+
+## Overview
+
+The project combines two complementary AI concepts:
+
+- **Behavior Trees:** Handle high-level decision-making and determine what an AI character should do based on the current situation.
+- **Finite State Machines:** Manage distinct AI states, allowing characters to transition between behaviors such as Idle, Patrol, Investigate, Chase, Attack, Hurt, and Death.
+
+By combining these approaches, the AI can react dynamically to its surroundings while maintaining structured and predictable behavior.
+
+## AI Architecture
+
+### Finite State Machine
+
+The AI uses an enum-based state system to represent its current behavioral state.
+
+```csharp
+public enum AIStates
+{
+    Idle,
+    Patrol,
+    Investigate,
+    Chase,
+    Attack,
+    Hurt,
+    Death
+}
+```
+
+Each state represents a different behavioral condition, providing a clear structure for managing AI behavior and transitions.
+
+### Behavior Graph
+
+The decision-making logic is implemented using **Unity 6 Behavior Graph**, allowing AI behavior to be organized into visual graphs rather than relying entirely on hardcoded logic.
+
+This approach helps keep decision-making modular, readable, and easier to extend.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/e1652b40-6189-414a-95df-1b4095796da5" width="100%" alt="Behavior Graph overview"/>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/7346722a-0bfd-4bad-8328-efb0b558eb88" width="100%" alt="Behavior Graph implementation"/>
+    </td>
+  </tr>
+</table>
+
+## AI Perception Systems
+
+### Perception & Noise Detection
+
+The AI features a hearing-based perception system that allows enemies to detect player movement through emitted noise.
+
+**Line of Sight Detection**
+
+The `LineOfSightDetector` handles visual perception by checking whether a potential target is within the agent's field of view and detection range.
+
+- **Field of View:** Uses a configurable horizontal viewing angle to determine whether a target is within sight.
+- **Detection Range:** Casts a ray from a configurable detection height to check for targets within range.
+- **Obstacle Detection:** Uses a layer mask to determine which objects can be detected and ensures obstacles block visibility.
+- **Debug Visualization:** Draws detection rays and a semi-transparent Scene view cone to make the detection area easy to inspect and configure.
+
+This allows AI agents to detect targets based on both their position and visibility, rather than simply checking distance.
+
+<img width="1539" height="565" alt="image" src="https://github.com/user-attachments/assets/a4a883b5-741c-4711-8d64-a97df2703806" />
+
+
+### Player Noise
+- Generates noise when the player moves faster than their walking speed.
+- Uses configurable noise radius and emission intervals.
+- Detects nearby enemies using `Physics.OverlapSphereNonAlloc`.
+- Sends noise information to nearby enemies.
+  
+<img width="1601" height="670" alt="image" src="https://github.com/user-attachments/assets/4a6f1512-67dd-480c-8d56-b027adc3ecf3" />
+
+### Enemy Hearing
+- Receives noise events and checks whether the source is within its effective hearing range.
+- Uses a configurable hearing multiplier.
+- Updates the Behavior Graph Blackboard with:
+  - `NoisePosition`
+  - `HeardNoise`
+
+This allows enemies to investigate sounds and react to player movement, creating opportunities for stealth-oriented gameplay.
+
+## Combat System
+
+The project also includes a modular combat implementation.
+
+### Attack Handling
+- Uses animation triggers to initiate attacks.
+- Implements an attack cooldown based on the equipped weapon's attack speed.
+- Uses animation events to control the actual damage window.
+
+### Weapon System
+- Enables and disables the weapon's attack collider during the appropriate animation frames.
+- Detects targets through trigger collisions.
+- Uses an `IDamageable` interface to support different damageable entities.
+- Prevents the same target from receiving multiple hits during a single attack.
+
+### Damage Interface
+
+```csharp
+public interface IDamageable
+{
+    public void TakeDamage(int damage);
+}
+```
+
+Using an interface-based approach keeps the weapon system decoupled from specific enemy implementations and makes it easier to extend.
+
+<img width="506" height="270" alt="image" src="https://github.com/user-attachments/assets/7dd8e087-f093-42b7-8864-ffa855785b05" />
+
+
+## Technologies & Tools
+
+- **Engine:** Unity 6
+- **AI:** Unity Behavior Graph
+- **Architecture:** Behavior Trees & Finite State Machines
+- **Programming Language:** C#
+- **Physics:** Unity Physics & Trigger Collisions
+- **Input:** Unity Input System
+- **Asynchronous Operations:** UniTask
+- **Data Management:** ScriptableObjects
+
+## About
+
+This project serves as a practical exploration of gameplay AI programming, with an emphasis on:
+
+- Combining Behavior Trees with Finite State Machines.
+- Creating modular and extensible AI systems.
+- Implementing environmental perception through sound detection.
+- Managing AI decision-making through Blackboard variables.
+- Developing reusable combat and damage systems.
+- Connecting animation events with gameplay logic.
