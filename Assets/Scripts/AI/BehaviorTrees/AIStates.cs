@@ -6,6 +6,7 @@ public enum AIStates
 {
 	Idle,
 	Patrol,
+	Investigate,
 	Chase,
 	Attack,
 	Hurt,

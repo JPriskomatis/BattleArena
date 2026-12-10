@@ -12,9 +12,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private bool shouldFaceMoveDirection = true;
 
     [Header("Speed Blending")]
-    [SerializeField] private float acceleration = 8f;   // units/sec² when speeding up
-    [SerializeField] private float deceleration = 12f;  // units/sec² when slowing down
-    [SerializeField] private float animDampTime = 0.1f; // extra smoothing on the Animator side
+    [SerializeField] private float acceleration = 8f;
+    [SerializeField] private float deceleration = 12f;
+    [SerializeField] private float animDampTime = 0.1f;
+
+
+    private PlayerNoise noise;
 
     private float currentSpeed = 0f;
     private bool isRunning = false;
@@ -30,6 +33,7 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         anim = GetComponent<Animator>();
+        noise = GetComponent<PlayerNoise>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -69,6 +73,7 @@ public class PlayerMovement : MonoBehaviour
 
         float rate = targetSpeed > currentSpeed ? acceleration : deceleration;
         currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, rate * Time.deltaTime);
+        if (noise != null) noise.UpdateNoise(currentSpeed, walkSpeed);
 
         Vector3 moveDirection = forward * moveInput.y + right * moveInput.x;
         controller.Move(moveDirection * currentSpeed * Time.deltaTime);
