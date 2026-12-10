@@ -22,7 +22,7 @@ By combining these approaches, the AI can react dynamically to its surroundings 
 
 ### Finite State Machine
 
-The AI uses an enum-based state system to represent its current behavioral state.
+The AI uses a Finite State Machine (FSM) to keep track of its current behavioral state, such as Idle, Patrol, Investigate, Chase, Attack-. These states provide a clear representation of the AI's current behavior and help organize its different behavioral modes.
 
 ```csharp
 public enum AIStates
@@ -39,11 +39,25 @@ public enum AIStates
 
 Each state represents a different behavioral condition, providing a clear structure for managing AI behavior and transitions.
 
-### Behavior Graph
+### Behavior Graph & State Management
 
-The decision-making logic is implemented using **Unity 6 Behavior Graph**, allowing AI behavior to be organized into visual graphs rather than relying entirely on hardcoded logic.
+The AI uses Unity's Behavior Graph system alongside a Finite State Machine (FSM) to manage its behavior.
 
-This approach helps keep decision-making modular, readable, and easier to extend.
+The Behavior Graph handles the execution of the AI's behaviors, while the FSM determines which behavioral state should be active based on the AI's perception.
+
+Two Blackboard variables drive the state selection:
+
+- **TargetDetected:** Indicates whether the AI currently has visual contact with the player.
+- **HeardNoise:** Indicates whether the AI has detected a sound and has a location to investigate.
+
+Whenever either perception variable changes, the FSM evaluates the current conditions and determines the next state based on the previous state.
+
+For example, when the AI is Idle:
+- If a target is detected, it transitions to **Chase** and clears the `HeardNoise` flag.
+- If no target is detected but a noise has been heard, it transitions to **Investigate**.
+- If neither condition is met, it transitions to **Patrol**.
+
+This separation allows the FSM to manage state transitions while the Behavior Graph executes the behaviors associated with each state.
 
 <table>
   <tr>
