@@ -14,11 +14,6 @@ permissions:
   contents: read
   checks: write        # lets the test runner post a "Unity Test Results" check
 
-env:
-  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-
 jobs:
   test:
     name: EditMode and PlayMode tests
@@ -34,6 +29,9 @@ jobs:
 
       - uses: game-ci/unity-test-runner@v4
         id: tests
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           testMode: all
           githubToken: ${{ secrets.GITHUB_TOKEN }}
@@ -58,12 +56,16 @@ jobs:
           key: Library-win64-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-win64-
 
-      - uses: game-ci/unity-builder@v4
+      - uses: game-ci/unity-builder@v6
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           targetPlatform: StandaloneWindows64
+          buildsPath: build
 
       - uses: actions/upload-artifact@v7
         with:
           name: BattleArena-Windows
-          path: build/StandaloneWindows64
+          path: build
           retention-days: 14
