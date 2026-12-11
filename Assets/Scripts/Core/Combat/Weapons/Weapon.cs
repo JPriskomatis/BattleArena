@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BattleArena.Core;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
@@ -8,9 +9,12 @@ public class Weapon : MonoBehaviour
 
     [SerializeField] private Collider attackCollider;
 
+    private readonly HitTracker hitTracker = new HitTracker();
+
     private void Awake()
     {
-        attackCollider = GetComponent<Collider>();
+        if (attackCollider == null) attackCollider = GetComponent<Collider>();
+        attackCollider.enabled = false;
     }
     public void BeginAttack()
     {
@@ -20,28 +24,17 @@ public class Weapon : MonoBehaviour
     public void FinishAttack()
     {
         attackCollider.enabled = false;
-        ClearDamagedEnemies();
+        hitTracker.Reset();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log(damagedEnemies.Count);
-        if (other.GetComponent<IDamageable>() != null)
+        if (!other.TryGetComponent(out IDamageable damageable)) return;
+
+        if (hitTracker.TryRegisterHit(damageable))
         {
-            IDamageable damageable = other.GetComponent<IDamageable>();
-
-            if (!damagedEnemies.Contains(damageable))
-            {
-                damageable.TakeDamage(weapon.damage);
-                damagedEnemies.Add(damageable);
-            }
-
-
+            damageable.TakeDamage(weapon.damage);
         }
     }
 
-    public void ClearDamagedEnemies()
-    {
-        damagedEnemies.Clear();
-    }
 }
