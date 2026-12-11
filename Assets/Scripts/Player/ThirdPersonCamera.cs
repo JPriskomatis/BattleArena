@@ -1,4 +1,5 @@
 using System;
+using BattleArena.Core;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -52,7 +53,7 @@ public class ThirdPersonCamera : MonoBehaviour
         {
             if (orbital != null)
             {
-                targetZoom = Mathf.Clamp(orbital.Radius - scrollDelta.y * zoomSpeed, minDistance, maxDistance);
+                targetZoom = CameraZoom.TargetRadius(orbital.Radius, scrollDelta.y, zoomSpeed, minDistance, maxDistance);
                 scrollDelta = Vector2.zero;
             }
         }
@@ -64,7 +65,7 @@ public class ThirdPersonCamera : MonoBehaviour
 
         if (bumperData != 0)
         {
-            targetZoom = Mathf.Clamp(orbital.Radius - bumperData * zoomSpeed, maxDistance, minDistance);
+            targetZoom = CameraZoom.TargetRadius(orbital.Radius, bumperData, zoomSpeed, minDistance, maxDistance);
         }
     }
 

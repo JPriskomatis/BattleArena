@@ -1,3 +1,4 @@
+using BattleArena.Core;
 using UnityEngine;
 
 public class PlayerNoise : MonoBehaviour
@@ -15,7 +16,7 @@ public class PlayerNoise : MonoBehaviour
 
     public void UpdateNoise(float currentSpeed, float walkSpeed)
     {
-        CurrentNoiseRadius = currentSpeed > walkSpeed + noiseSpeedMargin ? runNoiseRadius : 0f;
+        CurrentNoiseRadius = NoiseRules.NoiseRadius(currentSpeed, walkSpeed, noiseSpeedMargin, runNoiseRadius);
 
         if (CurrentNoiseRadius > 0f && Time.time >= nextEmitTime)
         {
