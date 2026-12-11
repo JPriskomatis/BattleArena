@@ -1,3 +1,4 @@
+using BattleArena.Core;
 using UnityEngine;
 
 public class EnemyAIBrain : MonoBehaviour, IDamageable
@@ -11,17 +12,28 @@ public class EnemyAIBrain : MonoBehaviour, IDamageable
     [Header("AI Components")]
     private AIMovement aiMovement;
 
-    private int currentHealth;
+    public Health Health { get; private set; }
+
 
     private void Awake()
     {
         anim = GetComponent<Animator>();
         aiMovement = GetComponent<AIMovement>();
-        currentHealth = maxHealth;
+
+        Health = new Health(maxHealth);
+        Health.Died += OnDied;
     }
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
-        anim.SetTrigger("Hit");
+        if (Health.IsDead) return;
+
+        Health.TakeDamage(damage);
+        if (!Health.IsDead) anim.SetTrigger("Hit");
+    }
+
+    private void OnDied()
+    {
+        //The agent will enter the Death state;
+        Debug.Log($"{name} died", this);
     }
 }

@@ -1305,8 +1305,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
   zoomSpeed: 2
   zoomLerpSpeed: 10
-  minDistance: 3
-  maxDistance: 6
+  minDistance: 2
+  maxDistance: 15
 --- !u!114 &1554147095
 MonoBehaviour:
   m_ObjectHideFlags: 0
