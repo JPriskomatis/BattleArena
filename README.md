@@ -1,5 +1,5 @@
+[![Tests and Build](https://github.com/JPriskomatis/BattleArena-Enemy-AI-Showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/JPriskomatis/BattleArena-Enemy-AI-Showcase/actions/workflows/ci.yml)
 # Unity AI – Behavior Trees & Finite State Machines
-
 
 
 https://github.com/user-attachments/assets/9ffb9f85-5e3b-49cb-854a-14005e2de768
@@ -135,6 +135,12 @@ Using an interface-based approach keeps the weapon system decoupled from specifi
 
 <img width="506" height="270" alt="image" src="https://github.com/user-attachments/assets/7dd8e087-f093-42b7-8864-ffa855785b05" />
 
+## Testing & CI
+- EditMode tests (NUnit) on perception, CameraZoom and combat rules, plus 3 PlayMode physics tests
+- Gameplay logic extracted from MonoBehaviours into a separate `BattleArena.Core` assembly
+- GitHub Actions + GameCI run every test on each push and PR, then build a Windows player
+- Tests caught a real bug: gamepad zoom always snapped to max distance (swapped clamp bounds)
+<img width="655" height="407" alt="image" src="https://github.com/user-attachments/assets/fd801fc4-2cb4-4e15-bb29-2c14e21b083d" />
 
 ## Technologies & Tools
 
