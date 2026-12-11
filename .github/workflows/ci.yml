@@ -33,6 +33,7 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          cliVersion: v0.1.78
           testMode: all
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           checkName: Unity Test Results
@@ -41,7 +42,8 @@ jobs:
         if: always()
         with:
           name: test-results
-          path: ${{ steps.tests.outputs.artifactsPath }}
+          path: artifacts
+          if-no-files-found: ignore
 
   build:
     name: Windows build
@@ -61,6 +63,7 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          cliVersion: v0.1.78
           targetPlatform: StandaloneWindows64
           buildsPath: build
 
