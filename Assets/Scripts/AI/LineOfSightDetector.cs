@@ -1,6 +1,10 @@
 
 using UnityEngine;
+using Unity.Cinemachine;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 public class LineOfSightDetector : MonoBehaviour
 {
     [SerializeField] private LayerMask detectionMask;
@@ -8,8 +12,11 @@ public class LineOfSightDetector : MonoBehaviour
     [SerializeField] private float detectionHeight = 3f;
     [SerializeField, Range(1f, 360f)] private float fieldOfView = 90f;
 
-
+    [Header("Debugging Settings")]
     [SerializeField] private bool showDebugVisuals = true;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float alphaValue = 0.25f;
 
 
     public GameObject PerformDetection(GameObject potentialTarget)
@@ -51,20 +58,36 @@ public class LineOfSightDetector : MonoBehaviour
 
         return null;
     }
+
+
     private void OnDrawGizmosSelected()
     {
+        // Start the detection cone at detectionHeight
         Vector3 origin = transform.position + Vector3.up * detectionHeight;
 
-        Vector3 leftDir = Quaternion.Euler(0, -fieldOfView * 0.5f, 0) * transform.forward;
-        Vector3 rightDir = Quaternion.Euler(0, fieldOfView * 0.5f, 0) * transform.forward;
+        Vector3 leftPoint = origin +
+            Quaternion.Euler(0, -fieldOfView / 2f, 0) *
+            transform.forward * detectionRange;
 
-        Vector3 leftPoint = origin + leftDir * detectionRange;
-        Vector3 rightPoint = origin + rightDir * detectionRange;
+        Vector3 rightPoint = origin +
+            Quaternion.Euler(0, fieldOfView / 2f, 0) *
+            transform.forward * detectionRange;
 
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(origin, leftPoint);
-        Gizmos.DrawLine(origin, rightPoint);
-        Gizmos.DrawLine(leftPoint, rightPoint); // closes the triangle
+#if UNITY_EDITOR
+        Color previousColor = Handles.color;
+
+        // Filled semi-transparent red triangle
+        Handles.color = new Color(1f, 0f, 0f, alphaValue);
+        Handles.DrawAAConvexPolygon(origin, leftPoint, rightPoint);
+
+        // Red outline
+        Handles.color = Color.red;
+        Handles.DrawLine(origin, leftPoint);
+        Handles.DrawLine(origin, rightPoint);
+        Handles.DrawLine(leftPoint, rightPoint);
+
+        Handles.color = previousColor;
+#endif
     }
 
 }
