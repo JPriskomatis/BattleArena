@@ -1,4 +1,3 @@
-// Assets/Scripts/Core/Health/Health.cs
 using System;
 
 namespace BattleArena.Core

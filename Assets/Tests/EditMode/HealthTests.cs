@@ -1,4 +1,3 @@
-// Assets/Tests/EditMode/HealthTests.cs
 using System;
 using BattleArena.Core;
 using NUnit.Framework;
